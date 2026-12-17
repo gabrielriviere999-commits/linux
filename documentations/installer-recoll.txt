@@ -4,9 +4,9 @@ sudo apt update
 sudo apt install recoll
     
 Formats déjà inclus : .txt, .html/.htm, .xml, .mail/.eml, .mbox
-+--------------------+---------------------+----------------------------------+
++====================+=====================+==================================+
 | Format à installer | Outil recommandé    | Commande d'installation          |
-+--------------------+---------------------+----------------------------------+
++====================+=====================+==================================+
 | .pdf               | pdftotext (poppler) | sudo apt install poppler-utils   |
 +--------------------+---------------------+----------------------------------+
 | .doc/.docx         | antiword, catdoc    | sudo apt install antiword catdoc |
