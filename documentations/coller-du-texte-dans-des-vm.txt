@@ -3,7 +3,6 @@ une méthode de frappe simulée.
 Installer xdotool
 Installer xclip ou xsel
 Créer un fichier coller-tapper-clipboard.sh
-Coller le contenu de ce script ou le télécharger dans Script.
 
 Ouvrir un terminal :
 chmod +x coller-tapper-clipboard.sh

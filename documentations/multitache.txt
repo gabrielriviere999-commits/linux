@@ -1,6 +1,5 @@
 Pour changer la rotation d'écran tout en gardant les bonnes positions pour l'écran tactile sur XFCE :
 (GNOME ou KDE n'ont pas besoin de ces scripts, aller dans les paramètres suffit.)
-Vous pouvez exécuter un des scripts rotate-X.sh, télécharger dans Script → change-rotation.zip
 
 Avant de l'éxécuter, il faut trouver le nom du SCREEN et TOUCH.
 Trouver le nom de l'écran (SCREEN) :
