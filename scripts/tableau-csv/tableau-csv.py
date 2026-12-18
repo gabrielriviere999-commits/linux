@@ -388,17 +388,18 @@ def get_clipboard():
             kernel32.GlobalLock.restype = ctypes.c_void_p
             kernel32.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
             kernel32.GlobalUnlock.restype = wintypes.BOOL
-            # Attendre si le presse-papiers est occupé
+
             ouvert = False
             for i in range(10):
                 if user32.OpenClipboard(None):
                     ouvert = True
                     break
                 time.sleep(0.05)
+
             if not ouvert:
                 return ""
+
             try:
-                # Texte Unicode
                 handle = user32.GetClipboardData(13)
                 if not handle:
                     return ""
@@ -411,6 +412,7 @@ def get_clipboard():
                     kernel32.GlobalUnlock(handle)
             finally:
                 user32.CloseClipboard()
+
         except Exception as e:
             print("Erreur lecture Windows :", str(e))
             return ""
@@ -423,9 +425,11 @@ def get_clipboard():
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE
             )
-            return resultat.stdout.decode("utf-8", errors="replace")
+            if resultat.returncode == 0:
+                return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
-            return ""
+            pass
+        return ""
 
     # Linux : Wayland
     if shutil.which("wl-paste"):
@@ -435,11 +439,12 @@ def get_clipboard():
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE
             )
-            return resultat.stdout.decode("utf-8", errors="replace")
+            if resultat.returncode == 0:
+                return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
-            return ""
+            pass
 
-    # Linux : X11
+    # Linux : X11 (repli)
     if shutil.which("xclip"):
         try:
             resultat = subprocess.run(
@@ -447,9 +452,10 @@ def get_clipboard():
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE
             )
-            return resultat.stdout.decode("utf-8", errors="replace")
+            if resultat.returncode == 0:
+                return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
-            return ""
+            pass
 
     return ""
 
@@ -462,18 +468,18 @@ def set_clipboard(texte):
             from ctypes import wintypes
             user32 = ctypes.WinDLL("user32", use_last_error=True)
             kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
             user32.OpenClipboard.argtypes = [wintypes.HWND]
             user32.OpenClipboard.restype = wintypes.BOOL
             user32.EmptyClipboard.restype = wintypes.BOOL
             user32.CloseClipboard.restype = wintypes.BOOL
             user32.SetClipboardData.argtypes = [
-                wintypes.UINT,
-                wintypes.HANDLE
+                wintypes.UINT, wintypes.HANDLE
             ]
             user32.SetClipboardData.restype = wintypes.HANDLE
+
             kernel32.GlobalAlloc.argtypes = [
-                wintypes.UINT,
-                ctypes.c_size_t
+                wintypes.UINT, ctypes.c_size_t
             ]
             kernel32.GlobalAlloc.restype = wintypes.HGLOBAL
             kernel32.GlobalLock.argtypes = [wintypes.HGLOBAL]
@@ -482,39 +488,46 @@ def set_clipboard(texte):
             kernel32.GlobalUnlock.restype = wintypes.BOOL
             kernel32.GlobalFree.argtypes = [wintypes.HGLOBAL]
             kernel32.GlobalFree.restype = wintypes.HGLOBAL
+
             donnees = (texte + "\0").encode("utf-16-le")
-            # Ouvrir le presse-papiers
+
             ouvert = False
             for i in range(10):
                 if user32.OpenClipboard(None):
                     ouvert = True
                     break
                 time.sleep(0.05)
+
             if not ouvert:
                 return False
+
             handle = None
             try:
                 if not user32.EmptyClipboard():
                     return False
-                # Allouer la mémoire Windows
+
                 handle = kernel32.GlobalAlloc(0x0002, len(donnees))
                 if not handle:
                     return False
+
                 adresse = kernel32.GlobalLock(handle)
                 if not adresse:
                     return False
+
                 ctypes.memmove(adresse, donnees, len(donnees))
                 kernel32.GlobalUnlock(handle)
-                # Transférer la mémoire au presse-papiers
+
                 if not user32.SetClipboardData(13, handle):
                     return False
-                # Windows possède maintenant la mémoire
+
                 handle = None
                 return True
+
             finally:
                 if handle:
                     kernel32.GlobalFree(handle)
                 user32.CloseClipboard()
+
         except Exception as e:
             print("Erreur écriture Windows :", str(e))
             return False
@@ -542,11 +555,12 @@ def set_clipboard(texte):
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL
             )
-            return resultat.returncode == 0
+            if resultat.returncode == 0:
+                return True
         except Exception:
-            return False
+            pass
 
-    # Linux : X11
+    # Linux : X11 (repli)
     if shutil.which("xclip"):
         try:
             processus = subprocess.Popen(
@@ -556,7 +570,10 @@ def set_clipboard(texte):
                 stderr=subprocess.DEVNULL
             )
             processus.communicate(texte.encode("utf-8"))
-            return processus.returncode == 0
+
+            # xclip peut rester actif pour conserver le presse-papiers.
+            return True
+
         except Exception:
             return False
 
