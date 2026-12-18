@@ -5,6 +5,7 @@ import csv
 import io
 import subprocess
 import sys
+import shutil
 
 # ==================================================
 # PARAMÈTRES
@@ -426,17 +427,31 @@ def get_clipboard():
         except Exception:
             return ""
 
-    # Linux
-    try:
-        resultat = subprocess.run(
-            ["xclip", "-selection", "clipboard", "-o"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            universal_newlines=True
-        )
-        return resultat.stdout
-    except Exception:
-        return ""
+    # Linux : Wayland
+    if shutil.which("wl-paste"):
+        try:
+            resultat = subprocess.run(
+                ["wl-paste"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE
+            )
+            return resultat.stdout.decode("utf-8", errors="replace")
+        except Exception:
+            return ""
+
+    # Linux : X11
+    if shutil.which("xclip"):
+        try:
+            resultat = subprocess.run(
+                ["xclip", "-selection", "clipboard", "-o"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE
+            )
+            return resultat.stdout.decode("utf-8", errors="replace")
+        except Exception:
+            return ""
+
+    return ""
 
 def set_clipboard(texte):
 
@@ -518,18 +533,34 @@ def set_clipboard(texte):
         except Exception:
             return False
 
-    # Linux
-    try:
-        processus = subprocess.Popen(
-            ["xclip", "-selection", "clipboard"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processus.communicate(texte.encode("utf-8"))
-        return True
-    except Exception:
-        return False
+    # Linux : Wayland
+    if shutil.which("wl-copy"):
+        try:
+            resultat = subprocess.run(
+                ["wl-copy"],
+                input=texte.encode("utf-8"),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+            return resultat.returncode == 0
+        except Exception:
+            return False
+
+    # Linux : X11
+    if shutil.which("xclip"):
+        try:
+            processus = subprocess.Popen(
+                ["xclip", "-selection", "clipboard"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+            processus.communicate(texte.encode("utf-8"))
+            return processus.returncode == 0
+        except Exception:
+            return False
+
+    return False
 
 # ==================================================
 # PROGRAMME PRINCIPAL
