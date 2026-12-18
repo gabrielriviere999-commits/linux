@@ -204,5 +204,7 @@ if not texte.strip():
     print("⚠️ Presse-papier vide.")
     sys.exit(1)
 
-set_clipboard(texte.upper())
-print("✅ Texte en MAJUSCULES.")
+if set_clipboard(texte.upper()):
+    print("✅ Texte en MAJUSCULES.")
+else:
+    print("❌ Impossible de modifier le presse-papiers.")

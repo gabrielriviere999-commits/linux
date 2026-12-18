@@ -204,7 +204,7 @@ if not texte.strip():
     print("⚠️ Presse-papier vide.")
     sys.exit(1)
 
-resultat = texte.swapcase()
-set_clipboard(resultat)
-
-print("✅ Casse inversée.")
+if set_clipboard(texte.swapcase()):
+    print("✅ Casse inversée.")
+else:
+    print("❌ Impossible de modifier le presse-papiers.")
