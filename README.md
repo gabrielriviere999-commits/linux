@@ -1,4 +1,19 @@
 # Scripts
+Infos sur les scripts qui utilisent le presse-papiers :
+```
++===============+================+================+
+| Système       | Lecture        | Écriture       |
++===============+================+================+
+| Windows       | CF_UNICODETEXT | CF_UNICODETEXT |
++---------------+----------------+----------------+
+| macOS         | pbpaste        | pbcopy         |
++---------------+----------------+----------------+
+| Linux Wayland | wl-paste       | wl-copy        |
++---------------+----------------+----------------+
+| Linux X11     | xclip          | xclip          |
++---------------+----------------+----------------+
+
+```
 
 ## Tableau CSV
 Script qui permet de faire des tableaux comme ceux générés par MySQL par exemple.
@@ -10,20 +25,6 @@ Fonctionnalités :
 - Modèle : différents styles de bordures et aussi l'option pour transformer le tableau en CSV.
 - Inversion : échanger les lignes et colonnes du tableau (garde le format du texte copié)
 Vous devez utiliser une police régulière dans l'application concernée comme monospace ou mono... ou regular... pour que le tableau soit affiché sans décalages lors de la lecture.
-```
-+===============+================+================+
-| Système       | Lecture        | Écriture       |
-+===============+================+================+
-| Windows       | CF_UNICODETEXT | CF_UNICODETEXT |
-+---------------+----------------+----------------+
-| macOS         | pbpaste        | pbcopy         |
-+---------------+----------------+----------------+
-| Linux Wayland | wl-paste       | wl-copy        |
-+---------------+----------------+----------------+
-| Linux X11     | xclip          | xclip          |
-+---------------+----------------+----------------+
-
-```
 
 [Télécharger tableau-csv.py](scripts/tableau-csv.py) |
 [Télécharger configurateur.py](scripts/configurateur.py)
@@ -33,19 +34,6 @@ Vous devez utiliser une police régulière dans l'application concernée comme m
 Script qui met le texte en minuscule, MAJUSCULE ou iNVERSE la casse.
 
 - Prend le texte du presse-papiers, le transforme et copie le résultat dans le presse-papiers.
-```
-+===============+================+================+
-| Système       | Lecture        | Écriture       |
-+===============+================+================+
-| Windows       | CF_UNICODETEXT | CF_UNICODETEXT |
-+---------------+----------------+----------------+
-| macOS         | pbpaste        | pbcopy         |
-+---------------+----------------+----------------+
-| Linux Wayland | wl-paste       | wl-copy        |
-+---------------+----------------+----------------+
-| Linux X11     | xclip          | xclip          |
-+---------------+----------------+----------------+
-```
 
 [Télécharger minuscule.py](scripts/changeurs-casse/minuscule.py) |
 [Télécharger majuscule.py](scripts/changeurs-casse/majuscule.py) |
@@ -58,7 +46,6 @@ Permet de rendre une fenetre transparente ou opaque sous Linux (Fonctionne aussi
 - Ouvrir le terminal dans le dossier contenant les scripts
 - chmod +x transparence20.sh
 - chmod +x opaque.sh
-
 
 [Télécharger opaque.sh](scripts/opacite-fenetre/opaque.sh) |
 [Télécharger transparence20.sh](scripts/opacite-fenetre/transparence20.sh)
