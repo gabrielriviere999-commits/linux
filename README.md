@@ -35,11 +35,11 @@ Fonctionnalités :
 - Inversion : échanger les lignes et colonnes du tableau (garde le format du texte copié)
 Vous devez utiliser une police régulière dans l'application concernée comme monospace ou mono... ou regular... pour que le tableau soit affiché sans décalages lors de la lecture.
 
-[Télécharger tableau-csv.py](scripts/tableau-csv.py) |
-[Télécharger configurateur.py](scripts/configurateur.py)
+[Télécharger tableau-csv.py](scripts/tableau-csv/tableau-csv.py) |
+[Télécharger configurateur.py](scripts/tableau-csv/configurateur.py)
 
 
-## Diagramme bâtons
+## Diagramme en bâtons
 Script qui permet de faire un diagramme en bâtons.
 
 Données :
@@ -59,8 +59,8 @@ D ......................... 10
 
 Vous devez utiliser une police régulière dans l'application concernée comme monospace ou mono... ou regular... pour que le diagramme soit affiché sans décalages lors de la lecture.
 
-[Télécharger tableau-csv.py](scripts/tableau-csv.py) |
-[Télécharger configurateur.py](scripts/configurateur.py)
+[Télécharger diagramme-batons.py](scripts/diagramme-batons/diagramme-batons.py) |
+[Télécharger configurateur.py](scripts/diagramme-batons/configurateur.py)
 
 
 ## Opacité fenêtre
