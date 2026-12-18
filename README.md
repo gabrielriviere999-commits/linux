@@ -12,7 +12,6 @@ Infos sur les scripts qui utilisent le presse-papiers :
 +---------------+----------------+----------------+
 | Linux X11     | xclip          | xclip          |
 +---------------+----------------+----------------+
-
 ```
 
 ## Tableau CSV
