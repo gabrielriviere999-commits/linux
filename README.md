@@ -14,6 +14,16 @@ Infos sur les scripts qui utilisent le presse-papiers :
 +---------------+----------------+----------------+
 ```
 
+## Changeurs de casse
+Script qui met le texte en minuscule, MAJUSCULE ou iNVERSE la casse.
+
+- Prend le texte du presse-papiers, le transforme et copie le résultat dans le presse-papiers.
+
+[Télécharger minuscule.py](scripts/changeurs-casse/minuscule.py) |
+[Télécharger majuscule.py](scripts/changeurs-casse/majuscule.py) |
+[Télécharger inverser-casse.py](scripts/changeurs-casse/inverser-casse.py)
+
+
 ## Tableau CSV
 Script qui permet de faire des tableaux comme ceux générés par MySQL par exemple.
 
@@ -29,14 +39,28 @@ Vous devez utiliser une police régulière dans l'application concernée comme m
 [Télécharger configurateur.py](scripts/configurateur.py)
 
 
-## Changeurs de casse
-Script qui met le texte en minuscule, MAJUSCULE ou iNVERSE la casse.
+## Diagramme bâtons
+Script qui permet de faire un diagramme en bâtons.
 
-- Prend le texte du presse-papiers, le transforme et copie le résultat dans le presse-papiers.
+Données :
+```
+A;3
+B;7
+C;5
+D;10
+```
+Diagramme en bâtons :
+```
+A ........                  3
+B ..................        7
+C ............              5
+D ......................... 10
+```
 
-[Télécharger minuscule.py](scripts/changeurs-casse/minuscule.py) |
-[Télécharger majuscule.py](scripts/changeurs-casse/majuscule.py) |
-[Télécharger inverser-casse.py](scripts/changeurs-casse/inverser-casse.py)
+Vous devez utiliser une police régulière dans l'application concernée comme monospace ou mono... ou regular... pour que le diagramme soit affiché sans décalages lors de la lecture.
+
+[Télécharger tableau-csv.py](scripts/tableau-csv.py) |
+[Télécharger configurateur.py](scripts/configurateur.py)
 
 
 ## Opacité fenêtre
