@@ -9,9 +9,7 @@ import shutil
 
 # === PARAMÈTRES === #
 sep = ';'
-
 MAX_TABLE_WIDTH = 120
-
 # Modèle :
 # 0 = Classique
 # 1 = Classique (en-tête)
@@ -19,10 +17,7 @@ MAX_TABLE_WIDTH = 120
 # 3 = Arrondi
 # 4 = Ondulé
 # 5 = CSV (tableau ASCII vers CSV)
-
 MODELE_TABLEAU = 1
-
-# Inverser les lignes et les colonnes
 INVERSER_LIGNES_COLONNES = False
 
 # === MODÈLES === #
@@ -426,6 +421,7 @@ def get_clipboard():
                 return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
             pass
+
     return ""
 
 def set_clipboard(texte):
@@ -526,6 +522,7 @@ def set_clipboard(texte):
             return True
         except Exception:
             return False
+
     return False
 
 # === PROGRAMME PRINCIPAL === #
