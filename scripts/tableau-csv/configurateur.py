@@ -29,7 +29,6 @@ def lire_parametre(nom):
     except Exception:
         return resultat.group(1).strip()
 
-
 def modifier_parametre(nom, valeur):
     with open(SCRIPT_CIBLE, "r", encoding="utf-8") as fichier:
         contenu = fichier.read()
@@ -48,7 +47,6 @@ def modifier_parametre(nom, valeur):
         fichier.write(nouveau_contenu)
     return True
 
-
 def afficher_parametres():
     print()
     print("========== PARAMETRES ACTUELS ==========")
@@ -64,7 +62,6 @@ def afficher_parametres():
     print("4. Inversion            :", inversion)
     print("========================================")
     print()
-
 
 def menu():
     while True:

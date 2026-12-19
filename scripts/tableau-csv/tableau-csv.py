@@ -7,10 +7,7 @@ import subprocess
 import sys
 import shutil
 
-# ==================================================
-# PARAMÈTRES
-# ==================================================
-
+# === PARAMÈTRES === #
 sep = ';'
 
 MAX_TABLE_WIDTH = 120
@@ -28,10 +25,7 @@ MODELE_TABLEAU = 1
 # Inverser les lignes et les colonnes
 INVERSER_LIGNES_COLONNES = False
 
-# ==================================================
-# MODÈLES
-# ==================================================
-
+# === MODÈLES === #
 STYLES = [
     {
         "TL": "+", "TM": "+", "TR": "+",
@@ -65,9 +59,7 @@ STYLES = [
     }
 ]
 
-# ==================================================
-# LECTURE CSV
-# ==================================================
+# === LECTURE CSV === #
 def lire_lignes_csv(texte, separateur):
     lignes = []
     for ligne in texte.splitlines():
@@ -82,18 +74,14 @@ def lire_lignes_csv(texte, separateur):
         lignes.append(cellules)
     return lignes
 
-# ==================================================
-# RÉPÉTITION ET ALIGNEMENT
-# ==================================================
+# === RÉPÉTITION ET ALIGNEMENT === #
 def repeat(s, n):
     return s * n
 
 def pad_right(s, n):
     return s + (" " * max(0, n - len(s)))
 
-# ==================================================
-# RETOUR À LA LIGNE AUTOMATIQUE
-# ==================================================
+# === RETOUR À LA LIGNE AUTOMATIQUE === #
 def wrap_text(texte, largeur):
     if texte is None or texte == "":
         return [""]
@@ -129,9 +117,7 @@ def wrap_text(texte, largeur):
         lignes.append(courant)
     return lignes
 
-# ==================================================
-# CRÉATION DU TABLEAU ASCII
-# ==================================================
+# === CRÉATION DU TABLEAU ASCII === #
 def generer_tableau(rows, max_width, style):
     if not rows:
         return ""
@@ -227,9 +213,7 @@ def generer_tableau(rows, max_width, style):
     resultat.append(ligne)
     return "\n".join(resultat) + "\n"
 
-# ==================================================
-# PARSER TABLEAU ASCII
-# ==================================================
+# === PARSER TABLEAU ASCII === #
 def parser_tableau_ascii(texte):
     lignes = texte.splitlines()
     rows = []
@@ -289,9 +273,7 @@ def detecter_style_tableau_ascii(texte):
         return 2
     return None
 
-# ==================================================
-# CONVERSION DES CELLULES EN CSV
-# ==================================================
+# === CONVERSION DES CELLULES EN CSV === #
 def convertir_en_csv(rows, separateur):
     resultat = []
     for row in rows:
@@ -312,9 +294,7 @@ def convertir_en_csv(rows, separateur):
         lignes_csv.append(separateur.join(row))
     return "\n".join(lignes_csv)
 
-# ==================================================
-# TRANSPOSITION DU TABLEAU
-# ==================================================
+# === TRANSPOSITION DU TABLEAU === #
 def transposer_tableau(rows):
     if not rows:
         return []
@@ -331,10 +311,7 @@ def transposer_tableau(rows):
         resultat.append(nouvelle_ligne)
     return resultat
 
-
-# ==================================================
-# CONVERSION PRINCIPALE
-# ==================================================
+# === CONVERSION PRINCIPALE === #
 def convertir(texte, separateur, largeur, style):
     # Mode inversion : détecter automatiquement le format d'origine
     if INVERSER_LIGNES_COLONNES:
@@ -363,10 +340,7 @@ def convertir(texte, separateur, largeur, style):
     rows = lire_lignes_csv(texte, separateur)
     return generer_tableau(rows, largeur, style)
 
-
-# ==================================================
-# PRESSE-PAPIERS (WINDOWS / MACOS / LINUX)
-# ==================================================
+# === PRESSE-PAPIERS (WINDOWS / MACOS / LINUX) === #
 import os
 import time
 
@@ -388,17 +362,14 @@ def get_clipboard():
             kernel32.GlobalLock.restype = ctypes.c_void_p
             kernel32.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
             kernel32.GlobalUnlock.restype = wintypes.BOOL
-
             ouvert = False
             for i in range(10):
                 if user32.OpenClipboard(None):
                     ouvert = True
                     break
                 time.sleep(0.05)
-
             if not ouvert:
                 return ""
-
             try:
                 handle = user32.GetClipboardData(13)
                 if not handle:
@@ -412,7 +383,6 @@ def get_clipboard():
                     kernel32.GlobalUnlock(handle)
             finally:
                 user32.CloseClipboard()
-
         except Exception as e:
             print("Erreur lecture Windows :", str(e))
             return ""
@@ -456,7 +426,6 @@ def get_clipboard():
                 return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
             pass
-
     return ""
 
 def set_clipboard(texte):
@@ -468,19 +437,13 @@ def set_clipboard(texte):
             from ctypes import wintypes
             user32 = ctypes.WinDLL("user32", use_last_error=True)
             kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-
             user32.OpenClipboard.argtypes = [wintypes.HWND]
             user32.OpenClipboard.restype = wintypes.BOOL
             user32.EmptyClipboard.restype = wintypes.BOOL
             user32.CloseClipboard.restype = wintypes.BOOL
-            user32.SetClipboardData.argtypes = [
-                wintypes.UINT, wintypes.HANDLE
-            ]
+            user32.SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
             user32.SetClipboardData.restype = wintypes.HANDLE
-
-            kernel32.GlobalAlloc.argtypes = [
-                wintypes.UINT, ctypes.c_size_t
-            ]
+            kernel32.GlobalAlloc.argtypes = [wintypes.UINT, ctypes.c_size_t]
             kernel32.GlobalAlloc.restype = wintypes.HGLOBAL
             kernel32.GlobalLock.argtypes = [wintypes.HGLOBAL]
             kernel32.GlobalLock.restype = ctypes.c_void_p
@@ -488,46 +451,35 @@ def set_clipboard(texte):
             kernel32.GlobalUnlock.restype = wintypes.BOOL
             kernel32.GlobalFree.argtypes = [wintypes.HGLOBAL]
             kernel32.GlobalFree.restype = wintypes.HGLOBAL
-
             donnees = (texte + "\0").encode("utf-16-le")
-
             ouvert = False
             for i in range(10):
                 if user32.OpenClipboard(None):
                     ouvert = True
                     break
                 time.sleep(0.05)
-
             if not ouvert:
                 return False
-
             handle = None
             try:
                 if not user32.EmptyClipboard():
                     return False
-
                 handle = kernel32.GlobalAlloc(0x0002, len(donnees))
                 if not handle:
                     return False
-
                 adresse = kernel32.GlobalLock(handle)
                 if not adresse:
                     return False
-
                 ctypes.memmove(adresse, donnees, len(donnees))
                 kernel32.GlobalUnlock(handle)
-
                 if not user32.SetClipboardData(13, handle):
                     return False
-
                 handle = None
                 return True
-
             finally:
                 if handle:
                     kernel32.GlobalFree(handle)
                 user32.CloseClipboard()
-
         except Exception as e:
             print("Erreur écriture Windows :", str(e))
             return False
@@ -570,18 +522,13 @@ def set_clipboard(texte):
                 stderr=subprocess.DEVNULL
             )
             processus.communicate(texte.encode("utf-8"))
-
             # xclip peut rester actif pour conserver le presse-papiers.
             return True
-
         except Exception:
             return False
-
     return False
 
-# ==================================================
-# PROGRAMME PRINCIPAL
-# ==================================================
+# === PROGRAMME PRINCIPAL === #
 if __name__ == "__main__":
     texte = get_clipboard()
     if not texte.strip():
