@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
 import os
 import re
 import sys
@@ -8,9 +7,7 @@ import time
 import shutil
 import subprocess
 
-# ==================================================
-# PARAMÈTRES
-# ==================================================
+# === PARAMÈTRES === #
 MAX_WIDTH = 25
 BAR_CHAR = "."
 BG_CHAR = " "
@@ -24,17 +21,13 @@ NORMALIZE = True
 # 1 = Diagramme vers données
 MODE = 0
 
-# ==================================================
-# FORMATAGE DES VALEURS
-# ==================================================
+# === FORMATAGE DES VALEURS === #
 def formater_valeur(valeur):
     if valeur == int(valeur):
         return str(int(valeur))
     return str(valeur)
 
-# ==================================================
-# CRÉATION DU DIAGRAMME
-# ==================================================
+# === CRÉATION DU DIAGRAMME === #
 def creer_diagramme(texte, max_width, bar_char, bg_char, sep, normalize):
     if texte is None:
         return ""
@@ -84,9 +77,7 @@ def creer_diagramme(texte, max_width, bar_char, bg_char, sep, normalize):
         resultat.append(ligne)
     return "\n".join(resultat)
 
-# ==================================================
-# CONVERSION DU DIAGRAMME EN DONNÉES
-# ==================================================
+# === CONVERSION DU DIAGRAMME EN DONNÉES === #
 def convertir_en_donnees(texte, sep):
     resultat = []
     valeur_fin = re.compile(r"(-?\d+(?:\.\d+)?)\s*$")
@@ -119,9 +110,7 @@ def convertir_en_donnees(texte, sep):
         resultat.append(label + ";" + valeur)
     return "\n".join(resultat)
 
-# ==================================================
-# PRESSE-PAPIERS : WINDOWS / MACOS / LINUX
-# ==================================================
+# === PRESSE-PAPIERS : WINDOWS / MACOS / LINUX === #
 def get_clipboard():
 
     # Windows
@@ -201,6 +190,7 @@ def get_clipboard():
                 return resultat.stdout.decode("utf-8", errors="replace")
         except Exception:
             pass
+
     return ""
 
 def set_clipboard(texte):
@@ -297,11 +287,10 @@ def set_clipboard(texte):
             return True
         except Exception:
             return False
+
     return False
 
-# ==================================================
-# CONVERSION PRINCIPALE
-# ==================================================
+# === CONVERSION PRINCIPALE === #
 def convertir(texte):
     if MODE == 1:
         return convertir_en_donnees(texte, SEP)
@@ -314,9 +303,7 @@ def convertir(texte):
         NORMALIZE
     )
 
-# ==================================================
-# PROGRAMME PRINCIPAL
-# ==================================================
+# === PROGRAMME PRINCIPAL === #
 if __name__ == "__main__":
     texte = get_clipboard()
     if not texte.strip():

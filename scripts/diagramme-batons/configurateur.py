@@ -4,14 +4,10 @@ import os
 import re
 import ast
 
-# ==================================================
-# SCRIPT CIBLE
-# ==================================================
+# === SCRIPT CIBLE === #
 SCRIPT_CIBLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "diagramme-batons.py")
 
-# ==================================================
-# PARAMÈTRES DISPONIBLES
-# ==================================================
+# === PARAMÈTRES DISPONIBLES === #
 PARAMETRES = [
     "MAX_WIDTH",
     "BAR_CHAR",
@@ -21,9 +17,7 @@ PARAMETRES = [
     "MODE"
 ]
 
-# ==================================================
-# LECTURE DES PARAMÈTRES
-# ==================================================
+# === LECTURE DES PARAMÈTRES === #
 def lire_parametre(nom):
     with open(SCRIPT_CIBLE, "r", encoding="utf-8") as fichier:
         contenu = fichier.read()
@@ -36,9 +30,7 @@ def lire_parametre(nom):
     except Exception:
         return resultat.group(1).strip()
 
-# ==================================================
-# MODIFICATION DES PARAMÈTRES
-# ==================================================
+# === MODIFICATION DES PARAMÈTRES === #
 def modifier_parametre(nom, valeur):
     with open(SCRIPT_CIBLE, "r", encoding="utf-8") as fichier:
         contenu = fichier.read()
@@ -57,9 +49,7 @@ def modifier_parametre(nom, valeur):
         fichier.write(nouveau_contenu)
     return True
 
-# ==================================================
-# AFFICHAGE DES PARAMÈTRES
-# ==================================================
+# === AFFICHAGE DES PARAMÈTRES === #
 def afficher_parametres():
     print()
     print("========== PARAMETRES ACTUELS ==========")
@@ -94,9 +84,7 @@ def afficher_parametres():
     print("========================================")
     print()
 
-# ==================================================
-# MENU
-# ==================================================
+# === MENU === #
 def menu():
     while True:
         afficher_parametres()
@@ -170,9 +158,7 @@ def menu():
         else:
             print("Choix incorrect.")
 
-# ==================================================
-# PROGRAMME PRINCIPAL
-# ==================================================
+# === PROGRAMME PRINCIPAL === #
 if __name__ == "__main__":
     if not os.path.isfile(SCRIPT_CIBLE):
         print("Script introuvable :", SCRIPT_CIBLE)
