@@ -3,9 +3,7 @@ import subprocess
 import shutil
 import sys
 
-# ==================================================
-# PRESSE-PAPIERS (WINDOWS / MACOS / LINUX)
-# ==================================================
+# === PRESSE-PAPIERS (WINDOWS / MACOS / LINUX) === #
 import os
 import sys
 import time
@@ -91,7 +89,6 @@ def get_clipboard():
             return ""
     print("Aucun outil presse-papiers trouvé.")
     return ""
-
 
 def set_clipboard(texte):
     # Windows

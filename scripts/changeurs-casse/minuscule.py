@@ -3,9 +3,7 @@ import subprocess
 import shutil
 import sys
 
-# ==================================================
-# PRESSE-PAPIERS (WINDOWS / MACOS / LINUX)
-# ==================================================
+# === PRESSE-PAPIERS (WINDOWS / MACOS / LINUX) === #
 import os
 import sys
 import time
